@@ -1,0 +1,71 @@
+- Una base de datos es una colección de datos.
+- MySQL es un manejador, un middleware que interactua con la base de datos dando ordenes.
+- Las tablas son una colección de datos relacionados establecidos en un formato estructurado dentro de una base de datos.
+
+===============================================================================
+                          TIPOS DE DATOS EN MYSQL
+===============================================================================
+
+-------------------------------------------------------------------------------
+1. TIPOS DE DATOS NUMÉRICOS (NUMERIC TYPES)
+-------------------------------------------------------------------------------
+
+A. Enteros (Integer Types)
+   - TINYINT         : 1 byte. Rango con signo (-128 a 127), sin signo (0 a 255).
+   - SMALLINT        : 2 bytes. Rango con signo (-32,768 a 32,767), sin signo (0 a 65,535).
+   - MEDIUMINT       : 3 bytes. Rango con signo (-8,388,608 a 8,388,607), sin signo (0 a 16,777,215).
+   - INT / INTEGER   : 4 bytes. Rango con signo (-2,147,483,648 a 2,147,483,647), sin signo (0 a 4,294,967,295).
+   - BIGINT          : 8 bytes. Rango con signo (-9,223,372,036,854,775,808 a 9,223,372,036,854,775,807), sin signo (0 a 18,446,744,073,709,551,615).
+
+B. Valores Booleanos
+   - BOOL / BOOLEAN  : Sinónimo de TINYINT(1). El valor 0 se considera falso y cualquier otro valor verdadero.
+
+C. Números de Punto Flotante (Aproximados)
+   - FLOAT           : 4 bytes. Precisión simple. Rango aproximado de ±1.175494351E-38 a ±3.402823466E+38.
+   - DOUBLE          : 8 bytes. Precisión doble. Rango aproximado de ±2.2250738585072014E-308 a ±1.7976931348623157E+308.
+
+ D. Números de Coma Fija (Exactos)
+   - DECIMAL / NUMERIC : Almacena valores numéricos exactos (ideal para dinero/finanzas). El tamaño depende de la precisión (M) y la escala (D) especificadas: DECIMAL(M,D).
+
+E. Valores de Bits
+   - BIT             : Tipo de datos para almacenar valores de bits. BIT(M) permite almacenar M bits (de 1 a 64).
+
+
+-------------------------------------------------------------------------------
+2. TIPOS DE DATOS DE CADENA (STRING TYPES)
+-------------------------------------------------------------------------------
+
+A. Cadenas de Texto Estándar
+   - CHAR            : Cadena de longitud fija (0 a 255 caracteres). Rellena con espacios a la derecha si es más corta.
+   - VARCHAR         : Cadena de longitud variable (0 a 65,535 caracteres). El límite real depende del tamaño máximo de la fila.
+
+B. Objetos de Texto Grande (TEXT)
+   - TINYTEXT        : Longitud máxima de 255 caracteres (2^8 - 1 bytes).
+   - TEXT            : Longitud máxima de 65,535 caracteres (2^16 - 1 bytes).
+   - MEDIUMTEXT      : Longitud máxima de 16,777,215 caracteres (2^24 - 1 bytes).
+   - LONGTEXT        : Longitud máxima de 4,294,967,295 caracteres (2^32 - 1 bytes).
+
+C. Cadenas Binarias
+   - BINARY          : Similar a CHAR, pero almacena cadenas de bytes binarios de longitud fija.
+   - VARBINARY       : Similar a VARCHAR, pero almacena cadenas de bytes binarios de longitud variable.
+
+D. Objetos Binarios Grandes (BLOB)
+   - TINYBLOB        : Para datos binarios de hasta 255 bytes.
+   - BLOB            : Para datos binarios de hasta 65,535 bytes (imágenes pequeñas, archivos cortos).
+   - MEDIUMBLOB      : Para datos binarios de hasta 16,777,215 bytes (archivos de audio/video, imágenes grandes).
+   - LONGBLOB        : Para datos binarios de hasta 4,294,967,295 bytes (archivos muy grandes).
+
+E. Tipos de Cadenas Especiales
+   - ENUM            : Objeto de cadena que permite elegir un solo valor de una lista predefinida (máximo 65,535 elementos).
+   - SET             : Objeto de cadena que permite elegir cero o más valores de una lista predefinida (máximo 64 elementos).
+
+
+-------------------------------------------------------------------------------
+3. TIPOS DE DATOS DE FECHA Y HORA (DATE AND TIME TYPES)
+-------------------------------------------------------------------------------
+
+- DATE              : Almacena solo la fecha. Formato: 'YYYY-MM-DD'. Rango: '1000-01-01' a '9999-12-31'.
+- TIME              : Almacena solo la hora o un intervalo de tiempo. Formato: 'hh:mm:ss'. Rango: '-838:59:59' a '838:59:59'.
+- DATETIME          : Almacena fecha y hora combinadas. Formato: 'YYYY-MM-DD hh:mm:ss'. Rango: '1000-01-01 00:00:00' a '9999-12-31 23:59:59'. No depende de la zona horaria del servidor.
+- TIMESTAMP         : Almacena fecha y hora combinadas (marca de tiempo). Formato: 'YYYY-MM-DD hh:mm:ss'. Rango: '1970-01-01 00:00:01' UTC a '2038-01-19 03:14:07' UTC. Se convierte automáticamente según la zona horaria del servidor.
+- YEAR              : Almacena un año en formato de 4 dígitos. Rango: 1901 a 2155 (y 0000).
